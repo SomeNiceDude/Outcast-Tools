@@ -50,7 +50,55 @@ function profile(a,i,k,onlySkill=false){
   $('.profile article').replaceWith(target.querySelector('article'));
   labelSkills()
  }
- if(move.video)$('#skillVideo').src=move.video;
+ if(move.versions){
+  const panel=$('.profile article');
+  const heading=panel.querySelector('h2'),stats=panel.querySelector('.stats');
+  const description=panel.querySelector('p');
+  const original=document.createElement('div');
+  original.lang='zh';original.className='skillOriginal';
+  heading.after(original);
+  const controls=document.createElement('div');
+  controls.className='skillForms';
+  controls.setAttribute('role','group');
+  controls.setAttribute('aria-label','Skill versions');
+  original.after(controls);
+  const versions=move.versions.map((v,n)=>n===0?move:
+   v.skillId===move.skillId?{...v,video:move.video}:v);
+  const preview=document.createElement('div');
+  preview.className='skillMedia';
+  while(description.nextSibling)preview.append(description.nextSibling);
+  panel.append(preview);
+  const fallback=move.video?null:preview.cloneNode(true);
+  let current=null;
+  function showVersion(v){
+   heading.textContent=v.title;
+   original.textContent=v.cn;
+   stats.textContent=v.stats;
+   description.textContent=v.description;
+   buttons.forEach((b,n)=>b.setAttribute('aria-pressed',String(versions[n]===v)));
+   const url=v.video||'';
+   if(url===current)return;
+   current=url;
+   if(!url){
+    if(fallback && v.skillId===move.skillId)preview.replaceChildren(...fallback.cloneNode(true).childNodes);
+    else preview.innerHTML='<span class="muted">No video assigned</span>';
+    return;
+   }
+   const player=document.createElement('video');
+   player.id='skillVideo';player.controls=true;player.playsInline=true;
+   player.src=url;
+   preview.replaceChildren(player);
+  }
+  const buttons=versions.map(v=>{
+   const button=document.createElement('button');
+   button.type='button';
+   button.textContent=v.action?v.action+' · '+v.title:v.title;
+   button.onclick=()=>showVersion(v);
+   if(versions.length>1)controls.append(button);
+   return button;
+  });
+  showVersion(move);
+ }else if(move.video)$('#skillVideo').src=move.video;
  document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>location.hash=id+'/'+b.dataset.k);
  if(onlySkill)window.profileControls?.(a,i,k,true);
  if(onlySkill)return;
@@ -86,6 +134,14 @@ function route(fromHash=false){
  document.body.classList.toggle('avatarView',!!avatar);
  const artifact=/^artifacts(?:\/(\d+))?$/.exec(h);
  document.body.classList.toggle('artifactView',!!artifact);
+ const stickers=h==='stickers';
+ document.body.classList.toggle('stickerView',stickers);
+ if(stickers){
+  document.body.classList.add('showcase');
+  setBackdrop('');
+  stickerCollection();
+  return;
+ }
  if(artifact){
   document.body.classList.add('showcase');
   setBackdrop('');

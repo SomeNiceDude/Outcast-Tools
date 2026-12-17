@@ -1,13 +1,27 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zhuge Qing · Outcast Archive</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=spin1">
+<body><script>
+if(new URLSearchParams(location.search).has('inline')){
+ document.body.classList.add('embedded','inScene','modelLoading');
+ window.addEventListener('load',()=>{
+  document.body.classList.remove('modelLoading');
+  if(document.querySelector('canvas').hidden){
+   const note=document.getElementById('note');
+   document.querySelector('.stage').append(note);
+   note.textContent=note.textContent||'Model unavailable';
+  }
+ },{once:true});
+}
+</script>
 <header><strong>◈ &nbsp; OUTCAST ARCHIVE</strong><nav><a href="../index.html#c12">Back to character</a></nav></header>
 <main>
 <section class="hero">
 <div class="stage">
 <div class="seal">諸<br>葛<br>青</div>
 <img id="art" alt="Zhuge Qing">
+<img class="modelSpinner" src="loading.png" alt="Loading model…">
 <canvas hidden aria-label="Rotatable mesh preview"></canvas>
 <div class="tabs"><button id="portrait" aria-pressed="true">Portrait</button><button id="mesh">3D model</button></div>
 <div id="tools" hidden><button id="left" aria-label="Rotate left">↶</button><button id="minus" aria-label="Zoom out">−</button><button id="reset">Reset</button><button id="plus" aria-label="Zoom in">+</button><button id="right" aria-label="Rotate right">↷</button></div>

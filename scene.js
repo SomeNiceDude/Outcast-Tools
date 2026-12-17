@@ -44,6 +44,7 @@ function dressProfile(i,r){
  info.append(looks);
  bar.classList.add('profileBar');
  bar.querySelector('a').remove();
+ addProgression(bar,i,r.name);
 
  const identity=document.createElement('div');identity.className='identity';
  identity.append(info.querySelector('small'),info.querySelector('h1'),info.querySelector('p'));

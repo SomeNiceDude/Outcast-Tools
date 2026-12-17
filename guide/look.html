@@ -1,10 +1,24 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Skin preview · Outcast Archive</title><link rel="stylesheet" href="style.css">
-<body class="embedded"><main><section class="stage">
+<title>Skin preview · Outcast Archive</title><link rel="stylesheet" href="style.css?v=spin1">
+<body class="embedded"><script>
+if(new URLSearchParams(location.search).has('inline')){
+ document.body.classList.add('embedded','inScene','modelLoading');
+ window.addEventListener('load',()=>{
+  document.body.classList.remove('modelLoading');
+  if(document.querySelector('canvas').hidden){
+   const note=document.getElementById('note');
+   document.querySelector('.stage').append(note);
+   note.textContent=note.textContent||'Model unavailable';
+  }
+ },{once:true});
+}
+</script>
+<main><section class="stage">
+<img class="modelSpinner" src="loading.png" alt="Loading model…">
 <canvas hidden aria-label="Drag to rotate the selected outfit"></canvas>
 <div hidden><img id="art" alt=""><button id="portrait"></button><button id="mesh"></button></div>
 <div id="tools" hidden><button id="left" aria-label="Turn left">↶</button><button id="minus" aria-label="Zoom out">−</button><button id="reset">Reset</button><button id="plus" aria-label="Zoom in">+</button><button id="right" aria-label="Turn right">↷</button></div>
-<div id="note" role="status">Loading model…</div>
+<div id="note" role="status"></div>
 </section></main>
 <script src="../data.js"></script>
 <script>
@@ -18,6 +32,7 @@ if(/^\d+-\d+$/.test(look)&&characters[who]?.skins[style]&&who!==12){
  script.onload=()=>{
   const controller=document.createElement('script');
   controller.src='viewer.js';
+  controller.onerror=()=>statusLine.textContent='Model unavailable';
   controller.onload=()=>{if(!document.querySelector('canvas').hidden)statusLine.hidden=true};
   document.body.append(controller)
  };

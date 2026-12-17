@@ -1,0 +1,39 @@
+body.stickerView #backdrop{background:radial-gradient(ellipse at 68% 0%,#385457,transparent 58%),#04090d}
+body.artifactView header nav a[href="#artifacts"],body.stickerView header nav a[href="#stickers"]{color:#ffdc95}
+body.artifactView header nav a[href="#stickers"],body.stickerView header nav a:first-child{color:#d8e1de}
+.stickerAlbum{max-width:1580px;height:100%;margin:auto;padding:clamp(78px,10vh,120px) 5vw 6vh;display:grid;grid-template-columns:1.55fr 1fr;grid-template-rows:auto minmax(0,1fr);gap:20px 6vw}
+.stickerHead h1{font:500 clamp(30px,3vw,54px) Georgia,serif;margin:4px 0 16px}
+.stickerAlbum small{color:#e6c891;letter-spacing:.13em}
+.stickerFilters,.stickerActions{display:flex;flex-wrap:wrap;gap:6px}
+.stickerAlbum button{border:1px solid #c9ded944;background:#06111891;color:#d9e8e5;padding:9px 13px;border-radius:2px;cursor:pointer}
+.stickerAlbum button:hover,.stickerAlbum button[aria-pressed=true]{color:#ffe0a2;border-color:#ffe0a2;background:#263739}
+.stickerShelf{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-content:start;gap:9px;overflow:auto;scrollbar-width:thin;padding:6px}
+.stickerShelf button{background:linear-gradient(145deg,#172231cd,#243947e0);padding:4%;aspect-ratio:1;min-width:0;position:relative}
+.stickerShelf button[aria-pressed=true]{box-shadow:0 0 6px #f6e8bc88,inset 0 0 14px #f6e8bc44}
+.stickerShelf img{display:block;width:100%;height:auto;aspect-ratio:1}
+.stickerFocus{grid-column:2;grid-row:1/3;align-self:center;text-align:center;min-width:0}
+.stickerStage{width:min(100%,43vh,410px);margin:0 auto 20px;aspect-ratio:1;display:grid;place-items:center;border:1px solid #b1dbd038;border-radius:50%;background:radial-gradient(circle,#57888844,transparent 72%);box-shadow:0 0 0 8px #c5f8ee08}
+.stickerStage img{width:90%;aspect-ratio:1;object-fit:contain}
+.stickerFocus h2{font:500 clamp(24px,2.4vw,40px) Georgia,serif;color:#fff4df;margin:10px 0}
+.stickerFocus span{color:#c3d6d3;letter-spacing:.22em}
+.stickerActions{justify-content:center;margin-top:20px}
+.stickerActions button:nth-child(2){min-width:138px}
+@media(max-width:1050px){.stickerShelf{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:800px){
+ body.stickerView.showcase main{height:auto;min-height:0;padding:0 14px 32px}
+ .stickerAlbum{display:flex;flex-direction:column;width:100%;padding:90px 0 0;gap:14px}
+ .stickerHead h1{font-size:27px;margin:2px 0 10px}
+ .stickerFilters button{font-size:12px;padding:8px}
+ .stickerFocus{order:1;width:100%;display:grid;grid-template-columns:42% 1fr;align-items:center}
+ .stickerStage{width:92%;margin:auto;grid-row:1/3}
+ .stickerFocus h2{font-size:21px}
+ .stickerActions{margin:6px 0;gap:3px}
+ .stickerActions button{padding:9px 6px;font-size:12px}
+ .stickerActions button:nth-child(2){min-width:98px}
+ .stickerShelf{order:2;max-height:48svh;gap:5px}
+}
+@media(max-width:480px){body.showcase header nav{flex-wrap:wrap;gap:5px;font-size:14px}body.showcase header nav a+a:before{width:12px;margin-right:3px}}
+
+@media(max-width:760px){.stickerAlbum{padding-top:16px}}
+.stickerAlbum button:focus-visible{outline:2px solid #fff3d3;outline-offset:2px}
+

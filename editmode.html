@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Edit mode · Outcast Archive</title><link rel="stylesheet" href="archive.css"><link rel="stylesheet" href="scene.css"><link rel="stylesheet" href="artifacts.css">
+<title>Edit mode · Outcast Archive</title><link rel="stylesheet" href="stickers.css"><link rel="stylesheet" href="archive.css"><link rel="stylesheet" href="scene.css?v=progress1"><link rel="stylesheet" href="artifacts.css">
 <div id="backdrop" aria-hidden="true"></div><header><a href="#characters" class="brand">◈ &nbsp; OUTCAST ARCHIVE</a><nav><a href="#c0">Outcasts</a><a href="#avatars">Avatars</a><a href="#artifacts">Artifacts</a></nav><div class="musicPlayer" role="group" aria-label="Game music"><button id="musicToggle">Play music</button><button id="musicNext" aria-label="Next track"><svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M2 2v12l9-6zM12 2h2v12h-2z"/></svg></button></div><button id="motion" hidden>Pause background</button><button id="manage">Manage edits</button></header>
 <main id="page"></main>
 <footer class="siteNotice">
@@ -7,7 +7,7 @@
  <p>Unofficial English guide · 17 Dec 2026 roster · Translations and calculated stats are provisional.</p>
 </footer>
 <dialog id="panel"><div id="body"></div><button id="close">Close</button></dialog>
-<script src="data.js"></script><script src="scene.js"></script><script src="artifacts.js"></script><script src="artifact-view.js"></script><script src="archive.js"></script><script>
+<script src="data.js?v=85050b61ac52"></script><script src="jade-review.js"></script><script src="progression.js"></script><script src="scene.js?v=progress1"></script><script src="artifacts.js"></script><script src="artifact-view.js"></script><script src="stickers.js"></script><script src="archive.js?v=stickers1"></script><script>
 'use strict';
 const panel=$('#panel'),body=$('#body');
 let db,library=[],cursor=0;
@@ -163,6 +163,7 @@ function editor(a,i,k){
  else{
  const file=values.has('remove')?null:chosen;
  const change={title:values.get('title')||r.name,label:values.get('slot'),description:values.get('description'),stats:values.get('stats'),video:values.has('remove')?'':m.video};
+ if(change.video?.startsWith('previews/'))delete change.video;
  if(file){if(!/video\/(webm|mp4)/.test(file.type))throw Error('Choose a WebM or MP4 video.');change.video=await read(file)}
  if(added)p.added=[...(p.added||[]),{}];
  p.moves={...p.moves,[k]:change}

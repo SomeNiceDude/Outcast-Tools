@@ -13,3 +13,10 @@ body.inScene,.inScene .stage{background:transparent;border:0}
 .inScene #tools button{padding:7px;min-width:36px}
 @media(max-width:480px){.inScene #tools button{padding:5px;min-width:32px}}
 #tools select{font:13px system-ui;color:#faf0d7;background:#0b1521;border:1px solid #728787;padding:5px;max-width:118px}#tools{max-width:98%;flex-wrap:wrap;justify-content:center}
+
+.modelSpinner{display:none}
+.modelLoading .stage::after,.modelLoading .stage > :not(.modelSpinner){visibility:hidden}
+.modelLoading .modelSpinner{display:block;position:absolute;inset:0;margin:auto;width:clamp(96px,23vmin,240px);height:auto;aspect-ratio:1;pointer-events:none;animation:spinModel 1.8s linear infinite}
+@keyframes spinModel{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:reduce){.modelLoading .modelSpinner{animation:none}}
+
