@@ -1,0 +1,56 @@
+.artifactView #backdrop{background:radial-gradient(ellipse at 48% 95%,#48758166,transparent 51%),linear-gradient(90deg,#030708bf,transparent 48%,#010506cc),url(panel.png) center/cover}
+.artifactView header nav a:first-child{color:#d8e1de}
+.artifactView header nav a:last-child{color:#ffdc95}
+.artifactView main{display:grid;grid-template-columns:30% 36% 30%;gap:2%;padding:clamp(72px,9vh,115px) 3vw 4vh;align-items:center}
+.artifactView main [hidden]{display:none}
+.relicBrowser{height:100%;min-height:0;display:flex;flex-direction:column;gap:12px}
+.relicBrowser .collectionTitle{height:auto}
+.relicBrowser input[type=search],.relicFilters select,.relicInfo select{border:1px solid #c8dcd742;background:#091112ce;font-size:14px;width:100%;min-width:0;border-radius:0;color:#e3e8e4;padding:9px}
+.relicFilters{display:flex;gap:8px}
+.relicShelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-content:start;position:relative;gap:4px;padding:4px;overflow:auto;scrollbar-width:thin}
+.relicShelf a{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6px 3px;color:#e0e5e3;border:1px solid #96aaa44d;background:linear-gradient(155deg,#0b1417cd 40%,var(--tone));font:500 clamp(11px,.82vw,16px)/1.18 system-ui}
+.relicShelf [data-quality="2"]{--tone:#1d4564}
+.relicShelf [data-quality="3"]{--tone:#443461}
+.relicShelf [data-quality="4"]{--tone:#68411e}
+.relicShelf a:is(:hover,[aria-current]){outline:2px solid #f1e4be;box-shadow:inset 0 0 14px #f4edcc44;color:white}
+.relicShelf img{width:78%;aspect-ratio:1;object-fit:contain}
+.relicShelf a span{min-height:2.4em;display:grid;align-items:center;overflow-wrap:anywhere}
+.relicShelf p{grid-column:1/-1}
+.relicCenter{text-align:center;text-shadow:0 2px 6px #000}
+.relicCenter small,.relicCenter>span{color:#ebd29c}
+.relicCenter h2{font-size:clamp(26px,2.7vw,56px);margin:8px auto}
+.relicCenter p{max-width:38ch;margin:auto;text-wrap:balance;font-size:clamp(15px,1vw,20px)}
+.relicSeal{width:min(85%,44vh);aspect-ratio:1;display:grid;place-items:center;position:relative;margin:4vh auto;border-radius:50%;border:1px solid #9cccc461;outline:1px solid #98bdb63d;outline-offset:7px;background:radial-gradient(circle,#77999540,transparent 68%),repeating-conic-gradient(#9fb9b645 0deg .45deg,transparent .45deg 5deg)}
+.relicSeal:before{content:'';position:absolute;inset:4%;border:1px solid #a6c1b878;border-radius:50%;background:radial-gradient(#253f3e,#081416 76%)}
+.relicSeal img{position:relative;width:79%;filter:drop-shadow(0 14px 14px #000b)}
+.artifactView .relicInfo{max-height:100%;flex:none;display:block;padding:clamp(15px,1.5vw,32px);border-color:#a2b9b35c}
+.relicInfo input{width:100%;padding:0;accent-color:#edcf8b;margin:16px 0}
+.relicInfo select{width:auto;color:#f4d395}
+#relicStats>div,#relicCosts>div{display:flex;justify-content:space-between;gap:6px;background:#ffffff09;margin:4px 0;padding:6px 9px}
+#relicStats{margin-bottom:20px}
+#relicStats>span,#relicEffect>span,#relicCosts{font-size:13px;color:#adbfba}
+#relicEffect p{margin-bottom:4px;color:#d4ead9;font-size:clamp(15px,1vw,19px)}
+.relicInfo details{border-top:1px solid #bfd4cf38;margin-top:16px;padding-top:12px}
+.relicInfo summary{cursor:pointer;color:#ecd6a5}
+@media(max-width:1150px){
+ .relicShelf{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .relicFilters select{font-size:12px;padding:6px}
+ .artifactView main{grid-template-columns:30% 32% 34%}
+}
+@media(min-width:761px) and (max-width:980px){
+ .showcase header{gap:4px;padding:6px}
+ .showcase header nav{gap:5px;font-size:14px}
+ .showcase header nav a+a:before{margin-right:4px;width:14px}
+ .showcase header button{font-size:11px;padding:5px}
+ .showcase .rail{top:68px;max-height:52%}
+ .relicShelf{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .relicBrowser .collectionTitle span{display:none}
+}
+@media(max-width:760px){
+ .artifactView main{display:flex;height:auto;gap:24px;padding:18px 14px 36px}
+ .relicBrowser,.relicInfo,.relicCenter{width:100%}
+ .relicShelf{max-height:32svh;grid-template-columns:repeat(4,minmax(0,1fr))}
+ .relicSeal{width:min(56vw,230px);margin:22px auto}
+ .relicShelf img{width:54px}
+ .relicFilters select{font-size:14px}
+}

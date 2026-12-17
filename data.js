@@ -1,0 +1,68 @@
+const roster = [
+["Feng Baobao","冯宝宝","Winter Flight|Sunshine|After the Show|Morning Drill",9008,
+"No Holding Back:Feng Baobao relies on quick reflexes to chain up to five consecutive strikes.|Closing stab:Advance with a thrust and follow with a close grapple.|Twin cuts:The first blade brings the target upright. The second can hit a downed opponent.|One Blade to the Soul:Throw a knife to distract the enemy. On hit, rush in, catch the blade, chain punches, kicks and slashes, then finish with a sudden strike."],
+["Zhang Chulan","张楚岚","Returning Crane|Motion Star|Hidden Dragon|Dragon Spirit",9100,
+"Five-hit combo:Link five punches and kicks.|Golden fists:Coat both fists in golden light. A hit triggers three punches before the final knockback.|Sweeping kick:Channel golden light into a low sweep. On hit, follow with a second kick.|Golden slam:Strike with golden light, punch the target away and slam them down."],
+["Ru Hua · Twin Serpent","如花 · 双头蛇","Blossom|Puppet Show",null,
+"Dart chain:Attack up to four times with the twin-ended dart.|Double throw:Throw the dart to cut the target and bring them upright.|Forward slash:Sweep the dart forward and throw the opponent on the last hit.|Core release:Power the dart with the core. On contact, close the gap for a follow-up."],
+["Zhang Chulan · Thunder","张楚岚 · 绛宫雷","Cleaner|Youth Training|Camouflage",9010,
+"Lightning combo:Launch a sequence of up to six strikes.|Rising spark:Open with a shot. On hit, kick the enemy airborne and fire a stronger blast.|Rapid Thunder:Channel lightning through the body to enter a faster attack stance.|White serpent:Fire palm lightning. A hit concentrates the lightning into a serpent that detonates on the target."],
+["Xia He","夏禾","Wind Rider|Sunrise|Night Owl|Agent",9012,
+"Savate:Chain up to five strikes with precise footwork.|Rising blow:Force the opponent upright, then attack again even if they fall.|Kicking flurry:Open with a kick and chain high strikes to launch the target away.|Fall:Close in and drain the opponent with a high-damage finishing attack."],
+["Zhang Lingyu","张灵玉","Beyond the Clouds",null,
+"Palm chain:Link up to six palm strikes.|Air barrage:Jump and fire from near to far, reaching targets on the ground.|Thunder pursuit:Tap to throw lightning ahead. On hit, dash in to continue the attack.|Flood surge:A bolt that connects calls a wave of water and lightning over the target."],
+["Ling Jiu","凌九","Jade Butterfly",null,
+"Fan dance:Advance with up to four fan strikes.|Jade ring:Tap to throw the fan and draw an enemy into close range.|Dragon dance:Leap in, strike and retreat. A successful hit adds more fan blows.|Blood pact:Hold the technique to spend health feeding the serpent and build power."],
+["Zhuge Sheng","诸葛升","Warning Line",null,
+"Crossed hands:Chain up to five alternating strikes.|Fire sweep:Tap to launch fire ahead. It knocks enemies back and reaches fallen targets.|Backstep kicks:Jump back and kick twice to create space.|Firebirds:Open with formation fire. On hit, release a shower of fiery projectiles."],
+["Silly Billy","憨蛋儿","Red Nose",null,
+"Hammer lift:Swing three times, then pull out a hammer to lift the target.|Spinning hammer:Leap forward and bump the enemy upright before three spinning strikes.|Gadget gun:Fire three shots. A hit upgrades the gun to a cannon that can hit downed enemies.|Mechanical grab:Catch the enemy with a mechanical arm, swing them around and finish with the hammer."],
+["Baron","巴伦","Blade",null,
+"Forward pressure:Chain four hits. The final kick knocks enemies down and can hit grounded targets.|Dagger rush:Sprint forward and follow a successful thrust with more dagger strikes.|Flying armbar:Grab the opponent and lock the elbow.|Arm lock:Land a punch, continue the assault and pin the opponent’s arms."],
+["Ru Hua · Firearms","如花 · 火器","Other Shore|Gardener",9005,
+"Arm cannon:Fire up to three consecutive shots from the left arm.|Aerial fire:Jump and fire, then shoot again on landing.|Charged shots:Fire up to three times. The opening shot stands the target up and the last can hit them on the ground.|Heavy shell:Fire ahead. A hit reinforces the left arm and launches a large shell."],
+["Xue Fan","薛幡","Road Closed",null,
+"Spirit strikes:Attack up to four times with spirit energy.|Turning strike:Spin and strike ahead to bring the target upright.|Soul call:Call spirits while attacking to pressure the target with repeated hits.|Mourning flames:Raise flames around yourself and enter the mourning stance."],
+["Zhuge Qing","诸葛青","Hidden Edge|Blue Flame|Winning Move",9003,
+"Bajiquan:Chain up to five consecutive strikes.|Fire burst:Launch fire straight ahead. The explosion can hit a downed opponent.|Wind pull:Draw the opponent upright and into range of a shoulder strike.|Flame formation:Open a formation around you. If the opening hit connects, flames burn enemies inside."],
+["Rong Shan","荣山","Martial Chef",null,
+"Long fist:Chain up to four punches.|Leaping slash:Jump forward and slash the opponent.|Testing palm:Open with a palm strike. A hit adds three punches.|Golden grasp:Charge forward in golden light and catch the opponent with two giant arms."],
+["Yuan Tao","苑陶","Fortune Teller",null,
+"Nine dragons:Attack with a chain of enchanted beads.|Recall:Send beads forward for rapid repeated hits, then pull them back.|Rolling bead:Enlarge a bead and roll it toward the target. Its burst can hit downed enemies.|Spinning bead:Spin a bead at high speed to strike the enemy."],
+["Zhuge Guan","诸葛观","Wasteland Hunter|Iron and Fire",null,
+"Elbow chain:Mix Bajiquan punches and elbows in a five-hit sequence.|Scorpion kick:Kick the target upright, then follow with a punch and a scorpion kick.|Chest strike:Drive an elbow into the chest and follow with two palm strikes that push the enemy away.|Tiger formation:Strike with formation energy and launch the opponent into the air."],
+["Liu Yanyan","柳妍妍","Mad Doctor|Speedster|Courier Intern",null,
+"Witch boxing:Fight at close range with a sequence of punches.|Leaping strike:Tap to jump forward and bring the enemy upright.|Two-hand strike:Leap and strike with both hands to set up a follow-up.|Butterfly ambush:Send a butterfly ahead. On hit, a hidden puppet seizes the enemy’s ankles and spins them around."],
+["Yun","云","Delivery Rush",null,
+"Seven strikes:Chain seven attacks. Pull back during the sequence to break away.|Transformation:Change form and leap in. The first hit can reach a fallen opponent.|Wide sweep:Extend the weapon and attack twice in a wide arc.|Twin kick:Lead with two kicks. A successful hit extends the reach and power of the finishing blow."],
+["Xi","希","Koi|Cloud Messenger",null,
+"Seven cuts:Deliver seven rapid sword strikes.|Cross behind:Swing forward to stand the enemy up, then leap behind them to strike.|Rising blade:Slash forward, lift the opponent and send them down again.|Sky cleave:Connect with the opening slash to launch a series of cuts and a jumping finisher."]
+];
+const avatars=[
+["Earthbound Qilin","离字·遁地麒麟",1,"Summon Zhuge Guan to send a trail of fire along the ground toward the opponent."],
+["Three Angry Fists","怒夫三拳",1,"Zhang Chulan lands three golden punches. The last sends the opponent flying."],
+["Divine General","三坛神将",2,"Strike twice from a distance with a summoned general."],
+["Heavenly Blossoms","天女散花",3,"Ru Hua deploys a machine gun and locks onto the target for three volleys."],
+["Wind Bind","巽字·风绳",1,"Zhuge Qing ties the target with wind ropes and pulls airborne enemies back down."],
+["Eight Gates Shift","八门搬运·瞬形",1,"Use the Eight Gates to teleport to a new position."],
+["Lightning Form","迅雷之形",1,"Zhang Chulan channels lightning into the caller to temporarily increase movement speed."],
+["Soul Drain","抿魂",1,"Xue Fan sends out a flame that briefly staggers the target on hit."],
+["Rising Gale","卷地风来",2,"Ru Hua swings a dart to pull the enemy upright, then throws them forward."],
+["Flowing Mercury","水银泻地",2,"Zhang Lingyu lashes the enemy with lightning, slowing them on hit."],
+["Unshakable Lotus","不摇碧莲",2,"Zhang Chulan draws attacks toward himself as a decoy."],
+["Hammer Smash","锤碎碎",2,"Silly Billy stands by with a hammer and intervenes if the caller is caught."],
+["Nine Earths","九地之力",2,"Restore stamina and temporarily accelerate stamina recovery."],
+["White Serpent · Thunderfall","小白长虫·雷降",3,"A lightning serpent pursues the target, forces them upright and attacks from above."],
+["Golden Stasis","乱金柝",3,"Trap the enemy inside a formation that disrupts their movement."],
+["White Serpent · Thunder Spin","小白长虫·雷旋",3,"The serpent chases the enemy, forces them upright and spins rapidly for repeated hits."],
+["Ru Hua Array","神机如花阵",3,"Three firearm puppets slow the enemy and bombard the area."]
+];
+const labels=['Basic','Skill I','Skill II','Ultimate','Guard','Counter','Guard break','Dodge'];
+const commonMoves=[
+ 'Guard:Hold to defend. Stamina recovery pauses when guard activates.',
+ 'Counter:After blocking a basic attack, press basic attack during the timing window to counter. If you miss the window, an automatic deflection pushes the opponent away.',
+ 'Guard break:Use a basic attack against a guarding opponent. A successful break restores one stamina.',
+ 'Dodge:Reposition to avoid an incoming attack.'
+];
+const characters=roster.map(([name,cn,skins,video,moves],id)=>({name,cn,skins:['Original',...skins.split('|')],video,id,skills:[...moves.split('|').slice(0,4),...commonMoves].map((s,i)=>{let [title,description]=s.split(':');return {title,description,stats:!id&&i===5?'50% damage · 210 Chi recovery':!id&&i===0?'51% damage · 55 Chi recovery':!id&&i===3?'240% damage · 1,200 cost':'',label:labels[i]}})}));
+const assists=avatars.map(([name,cn,rank,description],id)=>({name,cn,rank,id,skills:[{title:name,description,stats:id===0?'60% damage · 30s cooldown':'',label:'Avatar'}]}));
